@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QR Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-badge">
+        <span></span>
+        GENERADOR QR
+      </div>
+      <h1>Generate<br><em>QR</em></h1>
+      <p>// pega un enlace → obtén tu código QR</p>
+    </header>
+
+    <!-- Card principal -->
+    <div class="card">
+
+      <!-- Input URL -->
+      <div class="input-group">
+        <label class="input-label" for="url-input">URL o texto</label>
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="url-input"
+            placeholder="https://tudominio.com"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Opciones -->
+      <div class="options-row">
+        <div class="option-item">
+          <label class="option-label" for="qr-size">Tamaño</label>
+          <select id="qr-size">
+            <option value="180">Small — 180px</option>
+            <option value="256" selected>Medium — 256px</option>
+            <option value="360">Large — 360px</option>
+            <option value="512">XL — 512px</option>
+          </select>
+        </div>
+        <div class="option-item">
+          <label class="option-label">Color</label>
+          <div class="color-wrap">
+            <input type="color" id="qr-color" value="#000000" title="Color QR"/>
+            <span class="color-hex" id="color-hex-display">#000000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error -->
+      <div class="error-msg" id="error-msg">
+        Por favor ingresá una URL o texto válido.
+      </div>
+
+      <!-- Botón generar -->
+      <button class="btn-generate" id="btn-generate">
+        Generar QR
+      </button>
+
+      <!-- Resultado -->
+      <div class="result-container" id="result-container">
+
+        <div class="qr-divider"></div>
+
+        <div class="qr-frame">
+          <div id="qr-canvas"></div>
+        </div>
+
+        <div class="url-preview">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <span id="url-display">—</span>
+        </div>
+
+        <div class="download-row">
+          <button class="btn-download primary" id="btn-png">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            PNG
+          </button>
+          <button class="btn-download" id="btn-svg">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            SVG
+          </button>
+          <button class="btn-download" id="btn-copy">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copiar URL
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© 2025 — QR Generator &nbsp;·&nbsp; sin datos recopilados</p>
+    </footer>
+
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">
+    <span class="toast-dot"></span>
+    <span id="toast-msg">Copiado al portapapeles</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
